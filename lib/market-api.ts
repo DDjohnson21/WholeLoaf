@@ -29,8 +29,8 @@ interface FinnhubNewsItem {
   datetime: number;
 }
 
-const STOCK_SYMBOLS = ["AAPL", "MSFT", "GOOGL"];
-const CRYPTO_IDS = ["bitcoin", "ethereum"];
+const STOCK_SYMBOLS = ["AAPL", "MSFT", "NVDA", "TSLA", "SPY"];
+const CRYPTO_IDS = ["bitcoin", "ethereum", "solana"];
 const CACHE_TTL = 60; // 1 minute cache for market data
 
 /**
@@ -53,7 +53,9 @@ export async function fetchStocks(): Promise<StockQuote[]> {
     const names: Record<string, string> = {
       AAPL: "Apple Inc.",
       MSFT: "Microsoft Corp.",
-      GOOGL: "Alphabet Inc.",
+      NVDA: "NVIDIA Corp.",
+      TSLA: "Tesla Inc.",
+      SPY: "SPDR S&P 500",
     };
     for (const symbol of STOCK_SYMBOLS) {
       const res = await fetch(
@@ -100,10 +102,12 @@ export async function fetchCrypto(): Promise<CryptoQuote[]> {
     const names: Record<string, string> = {
       bitcoin: "Bitcoin",
       ethereum: "Ethereum",
+      solana: "Solana",
     };
     const symbols: Record<string, string> = {
       bitcoin: "BTC",
       ethereum: "ETH",
+      solana: "SOL",
     };
     const quotes: CryptoQuote[] = CRYPTO_IDS.map((id) => ({
       id,

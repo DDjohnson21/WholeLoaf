@@ -45,13 +45,16 @@ export interface NewsItem {
 export const MOCK_STOCKS: StockQuote[] = [
   { symbol: "AAPL", name: "Apple Inc.", price: 178.72, change: 2.34, changePercent: 1.33, source: "WholeLoaf Demo (mock)" },
   { symbol: "MSFT", name: "Microsoft Corp.", price: 378.91, change: 4.12, changePercent: 1.10, source: "WholeLoaf Demo (mock)" },
-  { symbol: "GOOGL", name: "Alphabet Inc.", price: 141.80, change: 1.45, changePercent: 1.03, source: "WholeLoaf Demo (mock)" },
+  { symbol: "NVDA", name: "NVIDIA Corp.", price: 800.50, change: 12.30, changePercent: 1.56, source: "WholeLoaf Demo (mock)" },
+  { symbol: "TSLA", name: "Tesla Inc.", price: 340.20, change: -4.50, changePercent: -1.31, source: "WholeLoaf Demo (mock)" },
+  { symbol: "SPY", name: "SPDR S&P 500", price: 450.10, change: 1.80, changePercent: 0.40, source: "WholeLoaf Demo (mock)" },
 ];
 
 /** Fallback crypto prices when CoinGecko fails */
 export const MOCK_CRYPTO: CryptoQuote[] = [
   { id: "bitcoin", symbol: "BTC", name: "Bitcoin", price: 68500, change24h: 1.06, source: "WholeLoaf Demo (mock)" },
   { id: "ethereum", symbol: "ETH", name: "Ethereum", price: 1990, change24h: 1.09, source: "WholeLoaf Demo (mock)" },
+  { id: "solana", symbol: "SOL", name: "Solana", price: 180.25, change24h: 2.15, source: "WholeLoaf Demo (mock)" },
 ];
 
 /** Fallback news when news API fails */
