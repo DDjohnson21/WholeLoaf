@@ -1,13 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown, ChevronDown, ChevronUp, Brain } from "lucide-react";
 import type { Trade } from "@/lib/demo-data";
 import { TRADE_REASON_LABELS } from "@/lib/demo-data";
 
 interface TradingFeedProps {
   trades: Trade[];
-  maxVisible?: number;
 }
 
 function formatTime(d: Date): string {
@@ -33,8 +33,12 @@ function reasonColor(reason: string): string {
   return m[reason] ?? "bg-slate-500/20 text-slate-300 ring-slate-500/30";
 }
 
-export function TradingFeed({ trades, maxVisible = 8 }: TradingFeedProps) {
-  const visible = trades.slice(-maxVisible).reverse();
+const ROWS_VISIBLE = 3;
+const ROW_HEIGHT_EST = 72;
+
+export function TradingFeed({ trades }: TradingFeedProps) {
+  const visible = [...trades].reverse();
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
     <motion.div
@@ -50,9 +54,12 @@ export function TradingFeed({ trades, maxVisible = 8 }: TradingFeedProps) {
         </span>
       </div>
 
-      <div className="space-y-2">
+      <div
+        className="space-y-2 overflow-y-auto"
+        style={{ maxHeight: ROWS_VISIBLE * ROW_HEIGHT_EST }}
+      >
         <AnimatePresence mode="popLayout">
-          {visible.map((t, i) => (
+          {visible.map((t) => (
             <motion.div
               key={t.id}
               layout
@@ -60,39 +67,83 @@ export function TradingFeed({ trades, maxVisible = 8 }: TradingFeedProps) {
               animate={{ opacity: 1, x: 0, height: "auto" }}
               exit={{ opacity: 0, x: -20, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="flex items-center gap-4 rounded-lg border border-slate-700/50 bg-slate-800/40 px-4 py-3"
+              className="overflow-hidden rounded-lg border border-slate-700/50 bg-slate-800/40"
             >
-              <div
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                  t.type === "buy"
-                    ? "bg-emerald-500/20 text-emerald-400"
-                    : "bg-red-500/20 text-red-400"
-                }`}
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedId((id) => (id === t.id ? null : t.id))
+                }
+                className="flex w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-700/30"
               >
-                {t.type === "buy" ? (
-                  <TrendingUp className="h-4 w-4" />
-                ) : (
-                  <TrendingDown className="h-4 w-4" />
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                    t.type === "buy"
+                      ? "bg-emerald-500/20 text-emerald-400"
+                      : "bg-red-500/20 text-red-400"
+                  }`}
+                >
+                  {t.type === "buy" ? (
+                    <TrendingUp className="h-4 w-4" />
+                  ) : (
+                    <TrendingDown className="h-4 w-4" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-slate-100">
+                    {t.type === "buy" ? "Bought" : "Sold"}{" "}
+                    {t.quantity != null && t.unit
+                      ? `${t.quantity} ${t.unit}`
+                      : ""}{" "}
+                    <span className="text-slate-300">{t.symbol}</span>
+                  </p>
+                  <p className="text-sm text-slate-400">
+                    {t.type === "buy" ? "+" : ""}$
+                    {Math.abs(t.amount).toFixed(2)}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {formatTime(t.timestamp)}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 rounded px-2 py-1 text-[10px] font-medium ring-1 ${reasonColor(t.reason)}`}
+                >
+                  {TRADE_REASON_LABELS[t.reason]}
+                </span>
+                {t.reasoning && (
+                  <span className="shrink-0 text-slate-400">
+                    {expandedId === t.id ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
+                  </span>
                 )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-medium text-slate-100">
-                  {t.type === "buy" ? "Bought" : "Sold"}{" "}
-                  {t.quantity != null && t.unit
-                    ? `${t.quantity} ${t.unit}`
-                    : ""}{" "}
-                  <span className="text-slate-300">{t.symbol}</span>
-                </p>
-                <p className="text-sm text-slate-400">
-                  {t.type === "buy" ? "+" : ""}${Math.abs(t.amount).toFixed(2)}
-                </p>
-                <p className="mt-1 text-xs text-slate-500">{formatTime(t.timestamp)}</p>
-              </div>
-              <span
-                className={`shrink-0 rounded px-2 py-1 text-[10px] font-medium ring-1 ${reasonColor(t.reason)}`}
-              >
-                {TRADE_REASON_LABELS[t.reason]}
-              </span>
+              </button>
+              <AnimatePresence>
+                {t.reasoning && expandedId === t.id && (
+                  <motion.div
+                    key={`reasoning-${t.id}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="border-t border-slate-700/50 bg-slate-900/60"
+                  >
+                  <div className="flex gap-2 px-4 py-3">
+                    <Brain className="h-4 w-4 shrink-0 text-amber-400/80 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-medium text-amber-400/90 mb-1">
+                        AI reasoning
+                      </p>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {t.reasoning}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           ))}
         </AnimatePresence>

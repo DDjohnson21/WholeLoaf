@@ -9,6 +9,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
+import { TrendingUp, TrendingDown, MessageCircle } from "lucide-react";
 import {
   DemoHeader,
   PortfolioDashboard,
@@ -241,6 +242,78 @@ export function DemoDashboard() {
           </div>
 
           <div className="space-y-6">
+            {/* AI Recommendations: Consider vs Avoid */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl border border-slate-700/60 bg-slate-900/60 p-5 shadow-xl backdrop-blur-sm"
+            >
+              <h2 className="mb-4 text-lg font-semibold text-slate-100">
+                AI Recommendations
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                  <div className="mb-2 flex items-center gap-2 text-emerald-400">
+                    <TrendingUp className="h-4 w-4" />
+                    <span className="text-xs font-medium uppercase tracking-wider">
+                      Consider buying
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {[
+                      { symbol: "NVDA", reason: "momentum" },
+                      { symbol: "ETH", reason: "technical breakout" },
+                      { symbol: "MSFT", reason: "earnings trend" },
+                    ].map((c) => (
+                      <li key={c.symbol} className="text-sm">
+                        <span className="font-medium text-emerald-300">{c.symbol}</span>
+                        <span className="text-slate-400"> · {c.reason}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4">
+                  <div className="mb-2 flex items-center gap-2 text-red-400">
+                    <TrendingDown className="h-4 w-4" />
+                    <span className="text-xs font-medium uppercase tracking-wider">
+                      Avoid
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {[
+                      { symbol: "TSLA", reason: "volatility" },
+                      { symbol: "SOL", reason: "risk" },
+                    ].map((a) => (
+                      <li key={a.symbol} className="text-sm">
+                        <span className="font-medium text-red-300">{a.symbol}</span>
+                        <span className="text-slate-400"> · {a.reason}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Reddit / Sentiment Search */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.05 }}
+              className="rounded-2xl border border-slate-700/60 bg-slate-900/60 p-5 shadow-xl backdrop-blur-sm"
+            >
+              <div className="mb-3 flex items-center gap-2">
+                <MessageCircle className="h-4 w-4 text-amber-400" />
+                <h2 className="text-lg font-semibold text-slate-100">
+                  Reddit sentiment
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-300">
+                r/stocks and r/investing are bullish on NVDA and big tech. r/cryptocurrency
+                sees ETH as the safer play; SOL sentiment mixed due to volatility.
+                &quot;DCA into MSFT and NVDA&quot; getting upvotes.
+              </p>
+            </motion.div>
+
             <MarketDataSection
               stocks={stocksForMarket}
               crypto={cryptoForMarket}

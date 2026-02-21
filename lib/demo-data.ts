@@ -24,6 +24,8 @@ export interface Trade {
   unit?: string;
   reason: TradeReason;
   timestamp: Date;
+  /** Fake AI reasoning shown in demo for transparency */
+  reasoning?: string;
 }
 
 export interface Holding {
@@ -69,6 +71,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "shares",
     reason: "technical_breakout",
     timestamp: new Date(Date.now() - 420000),
+    reasoning:
+      "NVDA broke above key resistance at ~$780 on above-average volume. RSI exiting oversold with bullish divergence. Institutional flow data shows accumulation. Small position to capture breakout upside while keeping portfolio risk in check.",
   },
   {
     id: "2",
@@ -79,6 +83,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "BTC",
     reason: "momentum",
     timestamp: new Date(Date.now() - 360000),
+    reasoning:
+      "Bitcoin holding above $67k with improving on-chain metrics. ETF inflows resumed after brief pause. Fear & Greed index neutral—room for upside. Adding modest exposure to diversify crypto allocation.",
   },
   {
     id: "3",
@@ -89,6 +95,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "shares",
     reason: "volatility_spike",
     timestamp: new Date(Date.now() - 300000),
+    reasoning:
+      "TSLA IV percentile spiked above 80—options market pricing elevated uncertainty. Price whipsawing ±5% on macro headlines. Reducing position to lock partial gains and free capital for lower-volatility names. Will reassess after earnings.",
   },
   {
     id: "4",
@@ -99,6 +107,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "shares",
     reason: "rebalance",
     timestamp: new Date(Date.now() - 240000),
+    reasoning:
+      "Portfolio drift: crypto and single stocks overweight vs target allocation. Adding SPY to restore broad-market exposure and reduce concentration risk. SPY pullback to ~$450 offered attractive entry.",
   },
   {
     id: "5",
@@ -109,6 +119,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "shares",
     reason: "earnings_trend",
     timestamp: new Date(Date.now() - 180000),
+    reasoning:
+      "MSFT beat on cloud revenue; Azure growth stabilizing. Management raised FY outlook. Valuation reasonable vs peers. Quality compounder with AI tailwind—adding to tech allocation with defensive tilt.",
   },
   {
     id: "6",
@@ -119,6 +131,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "ETH",
     reason: "risk_management",
     timestamp: new Date(Date.now() - 120000),
+    reasoning:
+      "ETH up ~15% in 2 weeks; taking partial profit. Crypto allocation approaching upper band of risk profile. Rotating into BTC (larger, more institutional) and trimming ETH to rebalance. Keeping core position.",
   },
   {
     id: "7",
@@ -129,6 +143,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "shares",
     reason: "sentiment_shift",
     timestamp: new Date(Date.now() - 60000),
+    reasoning:
+      "Consumer sentiment improving; iPhone upgrade cycle likely. AAPL lagged mega-cap peers—catching-up potential. Strong balance sheet and capital return. Adding on weakness below $180.",
   },
   {
     id: "8",
@@ -139,6 +155,8 @@ export const DEMO_TRADES: Trade[] = [
     unit: "SOL",
     reason: "volume_spike",
     timestamp: new Date(Date.now() - 30000),
+    reasoning:
+      "SOL volume 2x 20-day average; breakout above $175. DeFi TVL growing; network activity healthy. Small speculative position with defined stop. Higher risk/reward—position size kept small.",
   },
 ];
 
