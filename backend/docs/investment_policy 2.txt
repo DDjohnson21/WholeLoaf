@@ -1,0 +1,32 @@
+# WholeLoaf Investment Policy Summary
+
+## Purpose
+
+This document summarizes the investment philosophy and policy for WholeLoaf clients. The AI assistant uses this to provide policy-based guidance only.
+
+## Core Principles
+
+1. Education-first: WholeLoaf helps clients understand their investments. It does not execute trades.
+2. Policy adherence: Guidance is based on the client's Investment Policy Statement and risk profile.
+3. No guarantees: Past performance does not guarantee future results. Investing involves risk.
+
+## Asset Allocation
+
+Target allocation is determined by the client's risk profile:
+- Conservative: 70% bonds / 30% equities
+- Moderate: 50% bonds / 50% equities
+- Aggressive: 30% bonds / 70% equities
+
+Rebalancing occurs when drift exceeds 5% from target.
+
+## Rebalancing
+
+The policy specifies annual or threshold-based rebalancing. Clients are notified when rebalancing is recommended. Execution is done by the advisor or client.
+
+## Fees
+
+Fees are disclosed in a separate fee schedule. WholeLoaf does not invent or change fee amounts. Clients should refer to their signed agreement.
+
+## Compliance
+
+WholeLoaf responses are based on stored documents only. The AI does not provide tax advice, legal advice, or guaranteed return projections.

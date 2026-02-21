@@ -25,12 +25,20 @@ export function Navbar() {
             </a>
           ))}
         </div>
-        <a
-          href="#waitlist"
-          className="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium text-sm hover:bg-primary-700 transition-colors shadow-sm"
-        >
-          Join the waitlist
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="/demo"
+            className="text-gray-600 hover:text-primary-600 font-medium text-sm"
+          >
+            Demo
+          </a>
+          <a
+            href="#waitlist"
+            className="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium text-sm hover:bg-primary-700 transition-colors shadow-sm"
+          >
+            Join the waitlist
+          </a>
+        </div>
       </div>
     </nav>
   );
