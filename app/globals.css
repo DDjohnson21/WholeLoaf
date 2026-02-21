@@ -9,3 +9,33 @@ html {
 body {
   @apply bg-white text-gray-900 antialiased;
 }
+
+/* Range slider styling for demo controls */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: theme("colors.slate.700");
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: theme("colors.emerald.500");
+  cursor: pointer;
+  box-shadow: 0 0 0 2px theme("colors.slate.900");
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: theme("colors.emerald.500");
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 0 2px theme("colors.slate.900");
+}
