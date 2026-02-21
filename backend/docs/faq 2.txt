@@ -1,0 +1,21 @@
+# WholeLoaf FAQ
+
+## What is WholeLoaf?
+
+WholeLoaf is an AI-powered financial education assistant. It helps you understand investing concepts, your investment policy, risk profiles, and fees. WholeLoaf does not execute trades on your behalf.
+
+## Does WholeLoaf place trades for me?
+
+No. WholeLoaf is for education and guidance only. It explains your policy, fees, and risk profiles. You (or your advisor) execute trades through your brokerage.
+
+## How do fees work?
+
+Fees are disclosed in your Investment Policy Statement and fee schedule. Typical fee structures include: advisory fee (percentage of AUM), transaction fees, and platform fees. Contact your advisor for your specific fee schedule.
+
+## What is an Investment Policy Statement?
+
+An Investment Policy Statement (IPS) defines your investment goals, risk tolerance, asset allocation targets, and rebalancing rules. It guides how your portfolio should be managed.
+
+## Where can I find my risk profile?
+
+Your risk profile is part of your onboarding documentation. It describes your risk tolerance (conservative, moderate, aggressive) and how it affects your asset allocation.
