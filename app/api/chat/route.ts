@@ -1,8 +1,9 @@
 /**
  * WholeLoaf Chat API Route
  *
- * This Next.js API route receives user messages and calls the Google Gemini API
- * with the WholeLoaf system prompt. It never executes trades or exposes API keys.
+ * This Next.js API route receives user messages and calls the configured AI
+ * provider (OpenAI or Gemini via AI_PROVIDER) with the WholeLoaf system prompt.
+ * It never executes trades or exposes API keys.
  *
  * POST /api/chat
  * Body: { message: string }
@@ -10,20 +11,15 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenAI } from "@google/genai";
+import { generateText, isAIConfigured } from "@/lib/ai-provider";
 import { WHOLELOAF_SYSTEM_PROMPT } from "@/lib/wholeloaf-prompt";
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. Validate API key (never expose it to the client)
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey || apiKey === "your-gemini-api-key-here") {
-      return NextResponse.json(
-        {
-          error: "GEMINI_API_KEY is not configured. Add it to .env.local.",
-        },
-        { status: 503 }
-      );
+    // 1. Validate API key for configured provider (never expose it to the client)
+    const { ok, error } = isAIConfigured();
+    if (!ok) {
+      return NextResponse.json({ error }, { status: 503 });
     }
 
     // 2. Parse and validate the request body
@@ -45,21 +41,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 3. Call Gemini API
-    const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-
-    const response = await ai.models.generateContent({
-      model,
-      contents: message,
-      config: {
-        systemInstruction: WHOLELOAF_SYSTEM_PROMPT,
-        temperature: 0.7, // Slightly creative but still grounded
-        maxOutputTokens: 1024,
-      },
+    // 3. Call configured AI provider (OpenAI or Gemini)
+    const reply = await generateText(message, {
+      systemInstruction: WHOLELOAF_SYSTEM_PROMPT,
+      temperature: 0.7, // Slightly creative but still grounded
+      maxOutputTokens: 1024,
     });
-
-    const reply = response.text;
     if (!reply) {
       return NextResponse.json(
         { error: "The assistant could not generate a response. Please try again." },
@@ -80,11 +67,12 @@ export async function POST(request: NextRequest) {
           ? 429
           : 500;
 
+    const keyName = process.env.AI_PROVIDER === "openai" ? "OPENAI_API_KEY" : "GEMINI_API_KEY";
     return NextResponse.json(
       {
         error:
           status === 401
-            ? "Invalid or missing API key. Check GEMINI_API_KEY in .env.local."
+            ? `Invalid or missing API key. Check ${keyName} in .env.local.`
             : status === 429
               ? "Rate limit reached. Please try again later."
               : "Failed to get a response. Please try again.",

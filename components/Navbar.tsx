@@ -33,6 +33,12 @@ export function Navbar() {
             Demo
           </a>
           <a
+            href="/live-ai-demo"
+            className="text-gray-600 hover:text-primary-600 font-medium text-sm"
+          >
+            LiveAIDemo
+          </a>
+          <a
             href="#waitlist"
             className="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium text-sm hover:bg-primary-700 transition-colors shadow-sm"
           >
