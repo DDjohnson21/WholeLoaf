@@ -8,6 +8,9 @@ uvicorn[standard]>=0.32.0
 # Google Gemini API (1.49+ includes File Search)
 google-genai>=1.49.0
 
+# OpenAI API (when AI_PROVIDER=openai)
+openai>=1.0.0
+
 # Configuration and validation
 pydantic>=2.0.0
 pydantic-settings>=2.0.0

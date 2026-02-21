@@ -73,17 +73,21 @@ export async function generateText(
       messages,
       max_completion_tokens: maxOutputTokens,
       temperature,
+      stream: false,
     };
     if (jsonMode) {
       params.response_format = { type: "json_object" };
     }
 
     const response = await client.chat.completions.create(params);
-    const text = response.choices?.[0]?.message?.content?.trim();
-    if (!text) {
-      throw new Error("OpenAI returned no content");
+    if ("choices" in response) {
+      const text = response.choices?.[0]?.message?.content?.trim();
+      if (!text) {
+        throw new Error("OpenAI returned no content");
+      }
+      return text;
     }
-    return text;
+    throw new Error("OpenAI streaming response not supported");
   }
 
   // Gemini
