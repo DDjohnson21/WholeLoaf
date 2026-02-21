@@ -18,39 +18,45 @@ from pydantic import BaseModel, Field
 
 from .config import Settings, get_settings
 from .gemini_rag import GeminiRAGClient
+from .openai_rag import OpenAIRAGClient
 from .prompts import WHOLELOAF_SYSTEM_PROMPT
 
 # Global RAG client (created at startup)
-rag_client: Optional[GeminiRAGClient] = None
+rag_client: Optional[GeminiRAGClient | OpenAIRAGClient] = None
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
-    Startup: Initialize Gemini client and optionally load docs.
+    Startup: Initialize AI client (OpenAI or Gemini) and optionally load docs.
     Shutdown: Clean up.
     """
     global rag_client
     try:
         settings = get_settings()
-        if not settings.gemini_api_key:
-            raise ValueError("GEMINI_API_KEY is not set. Copy .env.example to .env.")
-        rag_client = GeminiRAGClient(
-            api_key=settings.gemini_api_key,
-            model=settings.gemini_model,
-        )
-        # Create a fresh store on each server start (File Search stores persist in Google's cloud)
+        ok, err = settings.is_configured()
+        if not ok:
+            raise ValueError(err or "AI provider not configured.")
+        if settings.provider == "openai":
+            rag_client = OpenAIRAGClient(
+                api_key=settings.openai_api_key,
+                model=settings.openai_model,
+            )
+        else:
+            rag_client = GeminiRAGClient(
+                api_key=settings.gemini_api_key,
+                model=settings.gemini_model,
+            )
         rag_client.create_store()
-        # Load docs from docs/ folder if they exist
         docs_dir = Path(settings.docs_dir)
         if docs_dir.exists():
             count = rag_client.load_docs(docs_dir)
-            print(f"[WholeLoaf] Loaded {count} doc(s) into knowledge base")
+            print(f"[WholeLoaf] Loaded {count} doc(s) into knowledge base ({settings.provider})")
         else:
-            print("[WholeLoaf] No docs folder found. Use POST /docs/load after adding files.")
+            print(f"[WholeLoaf] No docs folder found. Use POST /docs/load after adding files.")
     except Exception as e:
         print(f"[WholeLoaf] Startup warning: {e}")
-        print("  Copy .env.example to .env and set GEMINI_API_KEY to run.")
+        print("  Set AI_PROVIDER and the matching API key in .env.local to run.")
     yield
     rag_client = None
 
@@ -123,7 +129,7 @@ def ask(request: AskRequest):
     if rag_client is None:
         raise HTTPException(
             status_code=503,
-            detail="RAG service not initialized. Check GEMINI_API_KEY and server logs.",
+            detail="RAG service not initialized. Check AI_PROVIDER and API keys in .env.local.",
         )
 
     try:
@@ -155,7 +161,7 @@ def load_docs():
     if rag_client is None:
         raise HTTPException(
             status_code=503,
-            detail="RAG service not initialized. Check GEMINI_API_KEY and server logs.",
+            detail="RAG service not initialized. Check AI_PROVIDER and API keys in .env.local.",
         )
 
     try:
@@ -174,7 +180,7 @@ def load_docs():
         return LoadDocsResponse(
             message=f"Loaded {count} file(s) into knowledge base.",
             files_loaded=count,
-            store_name=rag_client._store_name,
+            store_name=getattr(rag_client, "_store_name", None),
         )
     except Exception as e:
         traceback.print_exc()
