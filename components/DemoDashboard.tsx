@@ -8,8 +8,9 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { TrendingUp, TrendingDown, MessageCircle } from "lucide-react";
+import { TrendingUp, TrendingDown, MessageCircle, Zap } from "lucide-react";
 import {
   DemoHeader,
   PortfolioDashboard,
@@ -215,14 +216,26 @@ export function DemoDashboard() {
           <span className="rounded bg-amber-500/20 px-2.5 py-1 text-xs text-amber-400 ring-1 ring-amber-500/30">
             Simulated demo · Not financial advice
           </span>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={showResearch}
-            className="flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-5 py-2.5 font-medium text-emerald-300 ring-1 ring-emerald-500/30 transition hover:bg-emerald-500/30"
-          >
-            Show Market Research
-          </motion.button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/live-ai-demo">
+              <motion.span
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 rounded-xl border border-violet-500/50 bg-violet-500/20 px-5 py-2.5 font-medium text-violet-300 ring-1 ring-violet-500/30 transition hover:bg-violet-500/30"
+              >
+                <Zap className="h-4 w-4" />
+                Live AI Demo
+              </motion.span>
+            </Link>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={showResearch}
+              className="flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-5 py-2.5 font-medium text-emerald-300 ring-1 ring-emerald-500/30 transition hover:bg-emerald-500/30"
+            >
+              Show Market Research
+            </motion.button>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">

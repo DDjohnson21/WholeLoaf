@@ -9,12 +9,15 @@
  * - Chat interface for AI financial education
  */
 
+import { SignInGate } from "@/components/SignInGate";
 import { DemoDashboard } from "@/components/DemoDashboard";
 
 export default function DemoPage() {
   return (
-    <main className="min-h-screen">
-      <DemoDashboard />
-    </main>
+    <SignInGate signInPath="/signin?redirect=%2Fdemo">
+      <main className="min-h-screen">
+        <DemoDashboard />
+      </main>
+    </SignInGate>
   );
 }
