@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { LogIn, Sparkles } from "lucide-react";
@@ -41,7 +41,7 @@ function getSignInCopy(redirectTo: string) {
   };
 }
 
-export default function SignInPage() {
+function SignInPageContent() {
   const { user, isReady } = useAuth();
   const [modalOpen, setModalOpen] = useState(true);
   const router = useRouter();
@@ -101,5 +101,19 @@ export default function SignInPage() {
         onSuccess={() => router.replace(redirectTo)}
       />
     </div>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-950">
+          <div className="animate-pulse text-slate-500">Loading...</div>
+        </div>
+      }
+    >
+      <SignInPageContent />
+    </Suspense>
   );
 }
