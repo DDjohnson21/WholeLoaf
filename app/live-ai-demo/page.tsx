@@ -6,12 +6,15 @@
  * Polls every 6 seconds to stay under rate limits. Includes Stop Trading button.
  */
 
+import { SignInGate } from "@/components/SignInGate";
 import { LiveAIDemoDashboard } from "@/components/LiveAIDemoDashboard";
 
 export default function LiveAIDemoPage() {
   return (
-    <main className="min-h-screen">
-      <LiveAIDemoDashboard />
-    </main>
+    <SignInGate signInPath="/signin?redirect=%2Flive-ai-demo">
+      <main className="min-h-screen">
+        <LiveAIDemoDashboard />
+      </main>
+    </SignInGate>
   );
 }
